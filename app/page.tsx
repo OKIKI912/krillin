@@ -13,6 +13,7 @@ export default function Home() {
   const [duration, setDuration] = useState("30");
   const [recent, setRecent] = useState<RecentMeeting[]>([]);
   const [copied, setCopied] = useState("");
+  const [created, setCreated] = useState<{room: string; url: string; title: string} | null>(null);
 
   useEffect(() => {
     try { setRecent(JSON.parse(localStorage.getItem("krillin-recent") || "[]")); } catch {}
@@ -25,7 +26,7 @@ export default function Home() {
     const updated = [item, ...recent].slice(0, 5);
     localStorage.setItem("krillin-recent", JSON.stringify(updated));
     localStorage.setItem("krillin-duration-" + room, duration);
-    window.location.href = `/meeting/${room}?title=${encodeURIComponent(meetingTitle)}&duration=${duration}`;
+    setCreated({ room, title: meetingTitle, url: `${window.location.origin}/meeting/${room}?title=${encodeURIComponent(meetingTitle)}&duration=${duration}` });
   }
 
   async function copyLink(room: string) {
@@ -61,6 +62,12 @@ export default function Home() {
             <option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 minutes</option>
           </select>
           <button className="primary-btn" onClick={createMeeting}>Create meeting <span>→</span></button>
+          {created && <div className="invite-box">
+            <strong>Your meeting link is ready!</strong>
+            <input readOnly value={created.url} />
+            <button className="secondary-btn" onClick={() => copyLink(created.room)}>Copy invitation link</button>
+            <a className="open-link" href={created.url}>Enter meeting →</a>
+          </div>}
           <p className="secure-note">No account needed for this early prototype.</p>
         </div>
       </section>
