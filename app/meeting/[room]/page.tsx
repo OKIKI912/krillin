@@ -1,29 +1,8 @@
 "use client";
-
 import { useEffect, useMemo, useState } from "react";
-import {
-  LiveKitRoom,
-  RoomAudioRenderer,
-  ControlBar,
-  GridLayout,
-  ParticipantTile,
-  useTracks,
-} from "@livekit/components-react";
-import { Track } from "livekit-client";
+
+import { LiveKitRoom, VideoConference, RoomAudioRenderer } from "@livekit/components-react";
 import "@livekit/components-styles";
-
-function MeetingVideoGrid() {
-  const tracks = useTracks(
-    [Track.Source.Camera],
-    { onlySubscribed: false }
-  );
-
-  return (
-    <GridLayout tracks={tracks}>
-      <ParticipantTile />
-    </GridLayout>
-  );
-}
 
 export default function MeetingPage({ params }: { params: Promise<{ room: string }> }) {
   const [room, setRoom] = useState("");
@@ -91,7 +70,7 @@ export default function MeetingPage({ params }: { params: Promise<{ room: string
       <section className="video-panel">
         <div className="video-top"><div><div className="card-kicker">LIVE MEETING</div><h2>{title}</h2></div><span className="live-pill"><i/> LIVE</span></div>
         <LiveKitRoom serverUrl={serverUrl} token={token} connect={true} video={true} audio={true} onDisconnected={()=>setJoined(false)}>
-          <MeetingVideoGrid />
+          <VideoConference />
           <RoomAudioRenderer />
         </LiveKitRoom>
       </section>
