@@ -1,8 +1,41 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 
-import { LiveKitRoom, VideoConference, RoomAudioRenderer } from "@livekit/components-react";
+import {
+  LiveKitRoom,
+  GridLayout,
+  ParticipantTile,
+  ControlBar,
+  RoomAudioRenderer,
+  useTracks,
+} from "@livekit/components-react";
+import { Track } from "livekit-client";
 import "@livekit/components-styles";
+
+
+function KrillinVideoGrid() {
+  const tracks = useTracks([
+    { source: Track.Source.Camera, withPlaceholder: true },
+    { source: Track.Source.ScreenShare, withPlaceholder: false },
+  ], { onlySubscribed: false });
+
+  return (
+    <div style={{
+      display: "flex",
+      flexDirection: "column",
+      width: "100%",
+      height: "min(75vh, 760px)",
+      minHeight: "420px",
+    }}>
+      <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
+        <GridLayout tracks={tracks}>
+          <ParticipantTile />
+        </GridLayout>
+      </div>
+      <ControlBar controls={{ chat: false, settings: false }} />
+    </div>
+  );
+}
 
 export default function MeetingPage({ params }: { params: Promise<{ room: string }> }) {
   const [room, setRoom] = useState("");
@@ -70,7 +103,7 @@ export default function MeetingPage({ params }: { params: Promise<{ room: string
       <section className="video-panel">
         <div className="video-top"><div><div className="card-kicker">LIVE MEETING</div><h2>{title}</h2></div><span className="live-pill"><i/> LIVE</span></div>
         <LiveKitRoom serverUrl={serverUrl} token={token} connect={true} video={true} audio={true} onDisconnected={()=>setJoined(false)}>
-          <VideoConference />
+          <KrillinVideoGrid />
           <RoomAudioRenderer />
         </LiveKitRoom>
       </section>
