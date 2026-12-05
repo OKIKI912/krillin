@@ -11,3 +11,105 @@ label{display:block;font-size:12px;font-weight:700;margin:17px 0 8px;color:#4d5b
 .lk-video-conference{height:min(68vh,680px);min-height:400px}.lk-control-bar{margin-top:12px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding:55px 0}.hero h1{font-size:48px}.feature-strip{grid-template-columns:1fr;gap:17px}.feature-strip>div{border:0;padding:0}.feature-strip>div:first-child{padding:0}.meeting-layout{grid-template-columns:1fr}.meeting-shell{padding:0 14px}.meeting-header{gap:10px}.meeting-title{display:none}.footer{gap:12px;flex-wrap:wrap}.meeting-row{gap:8px}.meeting-row .secondary-btn{padding:8px}.open-link{padding:5px}.create-card{padding:23px}}
 .lk-pagination-control { display: none !important; }
+
+:root[data-theme="dark"] {
+  --ink: #edf5f0;
+  --muted: #a1afa8;
+  --green: #39b887;
+  --green2: #173b30;
+  --line: #34443c;
+  --paper: #101713;
+  --white: #1b2720;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 9999;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .hero-pills span,
+:root[data-theme="dark"] .create-card,
+:root[data-theme="dark"] .join-card,
+:root[data-theme="dark"] .meeting-list,
+:root[data-theme="dark"] .video-panel,
+:root[data-theme="dark"] .notes-panel,
+:root[data-theme="dark"] .secondary-btn {
+  background: var(--white);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background: #202e26;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .meeting-shell {
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .timer-badge,
+:root[data-theme="dark"] .time-warning {
+  background: var(--green2);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .hero-text,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] .summary-box pre {
+  color: var(--muted);
+}
+
+/* KRILLIN LiveKit controls */
+.lk-control-bar {
+  background: #111 !important;
+  border-top: 1px solid #444 !important;
+  gap: 12px !important;
+}
+
+.lk-control-bar .lk-button {
+  color: #fff !important;
+  background: #303030 !important;
+  min-height: 46px;
+}
+
+.lk-control-bar .lk-button[aria-pressed="true"] {
+  background: #b42332 !important;
+}
+
+.lk-control-bar .lk-disconnect-button {
+  color: #fff !important;
+  background: #dc2626 !important;
+  border: none !important;
+}
+
+.lk-control-bar .lk-disconnect-button:hover {
+  background: #b91c1c !important;
+}
+
+.lk-participant-metadata-item {
+  color: #fff !important;
+  background: rgba(0, 0, 0, .75) !important;
+  padding: 6px 9px !important;
+}
+
+.lk-participant-name {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.lk-device-menu {
+  color: #fff !important;
+  background: #222 !important;
+}
