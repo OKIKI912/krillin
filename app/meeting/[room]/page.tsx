@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from "react";
 
 import {
   LiveKitRoom,
-  GridLayout,
   ParticipantTile,
   ControlBar,
   RoomAudioRenderer,
@@ -19,6 +18,9 @@ function KrillinVideoGrid() {
     { source: Track.Source.ScreenShare, withPlaceholder: false },
   ], { onlySubscribed: false });
 
+  const columns = Math.ceil(Math.sqrt(Math.max(tracks.length, 1)));
+  const rows = Math.ceil(Math.max(tracks.length, 1) / columns);
+
   return (
     <div style={{
       display: "flex",
@@ -27,10 +29,22 @@ function KrillinVideoGrid() {
       height: "min(75vh, 760px)",
       minHeight: "420px",
     }}>
-      <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
-        <GridLayout tracks={tracks}>
-          <ParticipantTile />
-        </GridLayout>
+      <div style={{
+        flex: 1,
+        minHeight: 0,
+        display: "grid",
+        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+        gridTemplateRows: `repeat(${rows}, minmax(220px, 1fr))`,
+        gap: "12px",
+        overflowY: "auto",
+      }}>
+        {tracks.map((track) => (
+          <ParticipantTile
+            key={`${track.participant.identity}-${track.source}`}
+            trackRef={track}
+            style={{ width: "100%", height: "100%" }}
+          />
+        ))}
       </div>
       <ControlBar controls={{ chat: false, settings: false }} />
     </div>
