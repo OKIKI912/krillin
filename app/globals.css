@@ -113,3 +113,17 @@ label{display:block;font-size:12px;font-weight:700;margin:17px 0 8px;color:#4d5b
   color: #fff !important;
   background: #222 !important;
 }
+
+/* Correct microphone and camera states */
+.lk-control-bar .lk-button[aria-pressed="true"] {
+  background-color: #303030 !important;
+}
+
+.lk-control-bar .lk-button[data-lk-source="microphone"][aria-pressed="true"],
+.lk-control-bar .lk-button[data-lk-source="camera"][aria-pressed="true"] {
+  background-color: #b42332 !important;
+}
+
+.lk-control-bar .lk-button svg {
+  color: #fff !important;
+}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   LiveKitRoom,
@@ -7,6 +7,8 @@ import {
   ControlBar,
   RoomAudioRenderer,
   useTracks,
+  useLocalParticipant,
+  useMediaDeviceSelect,
 } from "@livekit/components-react";
 import { Track } from "livekit-client";
 import "@livekit/components-styles";

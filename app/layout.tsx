@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PWARegister from "./PWARegister";
+import ThemeToggle from "./ThemeToggle";
 
 export const metadata: Metadata = {
   title: "KRILLIN — Meetings that move work forward",
@@ -31,6 +32,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <PWARegister />
+        <ThemeToggle />
         {children}
       </body>
     </html>
