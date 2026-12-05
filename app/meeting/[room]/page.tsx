@@ -62,6 +62,7 @@ export default function MeetingPage({ params }: { params: Promise<{ room: string
   const [serverUrl, setServerUrl] = useState("");
   const [error, setError] = useState("");
   const [remaining, setRemaining] = useState(0);
+  const [meetingEndsAt, setMeetingEndsAt] = useState(0);
   const [joined, setJoined] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [summary, setSummary] = useState("");
@@ -76,10 +77,14 @@ export default function MeetingPage({ params }: { params: Promise<{ room: string
   }, [params]);
 
   useEffect(() => {
-    if (!joined || remaining <= 0) return;
-    const id = setInterval(() => setRemaining(v => Math.max(0, v - 1)), 1000);
+    if (!joined || !meetingEndsAt) return;
+    const update = () => setRemaining(
+      Math.max(0, Math.ceil((meetingEndsAt - Date.now()) / 1000))
+    );
+    update();
+    const id = setInterval(update, 1000);
     return () => clearInterval(id);
-  }, [joined, remaining > 0]);
+  }, [joined, meetingEndsAt]);
 
   const time = useMemo(() => `${Math.floor(remaining / 60).toString().padStart(2,"0")}:${(remaining % 60).toString().padStart(2,"0")}`, [remaining]);
 
@@ -87,10 +92,13 @@ export default function MeetingPage({ params }: { params: Promise<{ room: string
     e.preventDefault();
     setError("");
     try {
-      const res = await fetch("/api/token", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ room, name: name.trim() || "Guest" }) });
+      const res = await fetch("/api/token", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ room, name: name.trim() || "Guest", duration }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not connect to the meeting service.");
-      setToken(data.token); setServerUrl(data.url); setJoined(true);
+      setToken(data.token);
+      setServerUrl(data.url);
+      setMeetingEndsAt(data.startedAt + data.durationSeconds * 1000);
+      setJoined(true);
     } catch (err) { setError(err instanceof Error ? err.message : "Something went wrong."); }
   }
 
